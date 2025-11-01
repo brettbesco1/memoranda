@@ -355,37 +355,52 @@ public class AgendaGenerator {
 	}
 
 	static String generateStickers(CalendarDate date) {
-		String iurl =
-				main.java.memoranda.ui
-				.AppFrame
-				.class
-				.getResource("/ui/agenda/addsticker.gif")
-				.toExternalForm();
-		String iurl2 =
-				main.java.memoranda.ui
-				.AppFrame
-				.class
-				.getResource("/ui/agenda/removesticker.gif")
-				.toExternalForm();
-		 String s = "<hr><hr><table border=\"0\" cellpadding=\"0\" width=\"100%\"><tr><td><a href=\"memoranda:importstickers\"><b>"+Local.getString("Importar anotaci�n")+"</b></a></td><td><a href=\"memoranda:exportstickerst\"><b>"+Local.getString("Exportar anotaci�n como .txt")+"</b></a><td><a href=\"memoranda:exportstickersh\"><b>"+Local.getString("Exportar anotaci�n como .html")+"</b></a></td></tr></table>"
-				 +   "<table border=\"0\" cellpadding=\"0\" width=\"100%\"><tr><td><a href=\"memoranda:addsticker\"><img align=\"left\" width=\"22\" height=\"22\" src=\""				
-				 + iurl
-				+ "\" border=\"0\"  hspace=\"0\" vspace=\"0\" alt=\"New sticker\"></a></td><td width=\"100%\"><a href=\"memoranda:addsticker\"><b>&nbsp;"
-				+Local.getString("Add sticker")+"</b></a></td></tr></table>";
-		PriorityQueue pQ = sortStickers();
-		while(!pQ.Vacia()){
-		Element el = pQ.extraer();
-		String id = el.getAttributeValue("id");
-		String txt = el.getValue();
-            s += "\n<table border=\"0\" cellpadding=\"0\" width=\"100%\"><table width=\"100%\"><tr bgcolor=\"#E0E0E0\"><td><a href=\"memoranda:editsticker#"+id+"\">"+Local.getString("EDIT")+"</a></td><td width=\"70%\"><a href=\"memoranda:expandsticker#"+id+"\">"+Local.getString("OPEN IN A NEW WINDOW")+"</></td><td align=\"right\">" +
-                    "&nbsp;" + // without this removesticker link takes klicks from whole cell
-                      "<a href=\"memoranda:removesticker#"+id+"\"><img align=\"left\" width=\"14\" height=\"14\" src=\""
-                    + iurl2
-                    + "\" border=\"0\"  hspace=\"0\" vspace=\"0\" alt=\"Remove sticker\"></a></td></table></tr><tr><td>"+txt+"</td></tr></table>";
-        }
-        s += "<hr>";
-		return s;
+	    String iurl =
+	            main.java.memoranda.ui
+	            .AppFrame
+	            .class
+	            .getResource("/ui/agenda/addsticker.gif")
+	            .toExternalForm();
+	    String iurl2 =
+	            main.java.memoranda.ui
+	            .AppFrame
+	            .class
+	            .getResource("/ui/agenda/removesticker.gif")
+	            .toExternalForm();
+
+	 // besco - fully hardcoded event/sticker actions to English to override Spanish locale
+	    String s =
+	        "<hr><hr><table border=\"0\" cellpadding=\"0\" width=\"100%\"><tr>"
+	        + "<td><a href=\"memoranda:importstickers\"><b>Import annotation</b></a></td>"
+	        + "<td><a href=\"memoranda:exportstickerst\"><b>Export annotation as .txt</b></a></td>"
+	        + "<td><a href=\"memoranda:exportstickersh\"><b>Export annotation as .html</b></a></td>"
+	        + "</tr></table>"
+	        + "<table border=\"0\" cellpadding=\"0\" width=\"100%\"><tr>"
+	        + "<td><a href=\"memoranda:addsticker\"><img align=\"left\" width=\"22\" height=\"22\" src=\""
+	        + iurl
+	        + "\" border=\"0\"  hspace=\"0\" vspace=\"0\" alt=\"New sticker\"></a></td>"
+	        + "<td width=\"100%\"><a href=\"memoranda:addsticker\"><b>&nbsp;Add sticker</b></a></td>"
+	        + "</tr></table>";
+
+
+	    PriorityQueue pQ = sortStickers();
+	    while (!pQ.Vacia()) {
+	        Element el = pQ.extraer();
+	        String id = el.getAttributeValue("id");
+	        String txt = el.getValue();
+	        s += "\n<table border=\"0\" cellpadding=\"0\" width=\"100%\"><table width=\"100%\"><tr bgcolor=\"#E0E0E0\">"
+	            + "<td><a href=\"memoranda:editsticker#" + id + "\">" + Local.getString("EDIT") + "</a></td>"
+	            + "<td width=\"70%\"><a href=\"memoranda:expandsticker#" + id + "\">" + Local.getString("OPEN IN A NEW WINDOW") + "</a></td>"
+	            + "<td align=\"right\">&nbsp;"
+	            + "<a href=\"memoranda:removesticker#" + id + "\"><img align=\"left\" width=\"14\" height=\"14\" src=\""
+	            + iurl2
+	            + "\" border=\"0\"  hspace=\"0\" vspace=\"0\" alt=\"Remove sticker\"></a></td>"
+	            + "</table></tr><tr><td>" + txt + "</td></tr></table>";
+	    }
+	    s += "<hr>";
+	    return s;
 	}
+
 
     private static PriorityQueue sortStickers(){
         Map stickers = EventsManager.getStickers();

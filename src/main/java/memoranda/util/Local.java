@@ -16,16 +16,21 @@ import java.io.*;
  */
 /*$Id: Local.java,v 1.6 2004/10/11 08:48:21 alexeya Exp $*/
 public class Local {
-
-    static Locale currentLocale = Locale.getDefault();
+// besco - before this was locale.getDefault()
+// besco - we are now setting it in the static block after read LANG (for defualt english)
+    static Locale currentLocale = new Locale("en", "US");
     static LoadableProperties messages = new LoadableProperties();
     static boolean disabled = false;
 
     static {
+    	// besco - making it read lanuage from the config so it will be english, before it had LANG on
+    	// 
     	if (!Configuration.get("DISABLE_L10N").equals("yes")) {
-	    	String fn = "messages_"
-	                    + currentLocale.getLanguage()
-	                    + ".properties";
+	    	String fn = "messages_en.properties";
+	    				// besco - made changes to the above line and replace the old lines as commet lines. this is to make sure english is defulated. 
+	    				// above was String fn = "messages "
+	                   // + currentLocale.getLanguage()
+	                   // + ".properties";
 	        if (Configuration.get("LOCALES_DIR") != "") {
 	        	System.out.print("Look "+fn+" at: "+Configuration.get("LOCALES_DIR")+" ");
 	        	try {

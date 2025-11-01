@@ -67,14 +67,14 @@ public class ExportSticker {
                         FileWriter fwrite=new FileWriter(file,true);
             
                         fwrite.write(contents);
-                        
+                        //besco - change to english
                         fwrite.close();
-                        JOptionPane.showMessageDialog(null,Local.getString("Documento creado con exito en su carpeta Memoranda =D"));
+                        JOptionPane.showMessageDialog(null,Local.getString("Document created succesfully in your Memoranda folder"));
             
-            
+            //besco - change to english 
         } catch (IOException e) {
             e.printStackTrace();
-            JOptionPane.showMessageDialog(null,Local.getString("NO Logramos crear su documento =(..."));
+            JOptionPane.showMessageDialog(null,Local.getString("We could not create your doucment"));
         }
                 
                 
